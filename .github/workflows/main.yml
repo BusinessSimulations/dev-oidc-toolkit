@@ -44,6 +44,9 @@ jobs:
     name: Binary build linux-x64
     needs: [backend-checks, docs-build]
     runs-on: ubuntu-24.04
+    # Uploads the binary to the release, so it needs more than the read-only default token
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
@@ -69,6 +72,9 @@ jobs:
     name: Binary build linux-arm64
     needs: [backend-checks, docs-build]
     runs-on: ubuntu-24.04
+    # Uploads the binary to the release, so it needs more than the read-only default token
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
@@ -94,6 +100,9 @@ jobs:
     name: Binary build macOS arm64
     needs: [backend-checks, docs-build]
     runs-on: macos-latest
+    # Uploads the binary to the release, so it needs more than the read-only default token
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
@@ -119,6 +128,9 @@ jobs:
     name: Binary build Windows x64
     needs: [backend-checks, docs-build]
     runs-on: windows-latest
+    # Uploads the binary to the release, so it needs more than the read-only default token
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
